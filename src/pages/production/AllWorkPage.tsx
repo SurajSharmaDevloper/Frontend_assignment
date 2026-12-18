@@ -1,6 +1,5 @@
 import Heading from "@/components/common/Heading/Heading";
 import "@/pages/production/production.css";
-import "@/pages/production/all-work.css";
 
 import WorkFilters from "@/components/work/WorkFilters/WorkFilters";
 import WorkAlerts from "@/components/work/WorkAlerts/WorkAlerts";
@@ -8,7 +7,6 @@ import WorkTable from "@/components/work/WorkTable/WorkTable";
 
 import useWorkFilters from "@/hooks/useWorkFilters";
 import { useWork } from "@/context/useWork";
-import { FunnelSimple } from "@phosphor-icons/react";
 
 const AllWorkPage = () => {
   const { workItems, today } = useWork();
@@ -41,12 +39,18 @@ const AllWorkPage = () => {
   };
 
   return (
-    <div className="production-page all-work-page">
-      <div className="all-work-eyebrow">PRODUCTION</div>
+    <div className="production-page">
       <Heading
         title="All Work"
         subtitle={`${workItems.length} work items across ${clientCount} clients`}
         level={1}
+      />
+
+      <WorkFilters
+        filters={filters}
+        updateFilter={updateFilter}
+        clearFilters={clearFilters}
+        activeFilterCount={activeFilterCount}
       />
 
       <WorkAlerts
@@ -54,23 +58,6 @@ const AllWorkPage = () => {
         onDueDateClick={showDeadlineAttention}
         onBlockedClick={showBlockedWork}
       />
-
-      <details className="all-work-filters">
-        <summary>
-          <span className="all-work-filter-title"><FunnelSimple size={15} /> Search and filters</span>
-          <span className="all-work-filter-count">
-            {activeFilterCount ? `${activeFilterCount} active` : "Optional"}
-          </span>
-        </summary>
-        <div className="all-work-filter-panel">
-          <WorkFilters
-            filters={filters}
-            updateFilter={updateFilter}
-            clearFilters={clearFilters}
-            activeFilterCount={activeFilterCount}
-          />
-        </div>
-      </details>
 
       <div className="work-results-header">
         <h2>All work items</h2>
