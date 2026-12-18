@@ -1,25 +1,10 @@
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useState,
-  type ReactNode,
-} from "react";
-
-export type Theme = "light" | "dark";
-
-interface ThemeContextType {
-  theme: Theme;
-  setTheme: (theme: Theme) => void;
-  toggleTheme: () => void;
-  isDark: boolean;
-}
+import { useEffect, useState, type ReactNode } from "react";
+import { ThemeContext } from "@/context/ThemeContextValue";
+import type { Theme, ThemeContextType } from "@/context/ThemeContextValue";
 
 interface ThemeProviderProps {
   children: ReactNode;
 }
-
-const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 const getInitialTheme = (): Theme => {
   const savedTheme = localStorage.getItem("wyrd-theme");
@@ -59,12 +44,3 @@ export const ThemeProvider = ({ children }: ThemeProviderProps) => {
   );
 };
 
-export const useTheme = (): ThemeContextType => {
-  const context = useContext(ThemeContext);
-
-  if (!context) {
-    throw new Error("useTheme must be used within a ThemeProvider");
-  }
-
-  return context;
-};

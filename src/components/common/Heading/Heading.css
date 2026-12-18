@@ -1,0 +1,96 @@
+.section-heading {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 2px;
+}
+
+.section-heading-content {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+}
+
+.section-heading-title {
+  margin: 0;
+  width: 100%;
+  display: block;
+  padding-bottom: 11px;
+  font-size: clamp(32px, 2.9vw, 48px);
+  font-weight: 750;
+  line-height: 1.16;
+  letter-spacing: -1.1px;
+  border-bottom: 1px solid var(--border-primary);
+}
+
+.section-heading-title-primary {
+  color: var(--heading-title-primary);
+}
+.section-heading-title-accent {
+  color: var(--heading-title-accent);
+}
+
+.section-breadcrumbs {
+  margin-top: 8px;
+}
+.section-breadcrumbs ol {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.section-breadcrumbs li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 650;
+}
+.section-breadcrumbs a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+.section-breadcrumbs a:hover {
+  color: var(--color-primary);
+}
+.section-breadcrumbs [aria-current="page"] {
+  color: var(--color-primary);
+}
+.section-breadcrumbs svg {
+  color: var(--text-muted);
+}
+
+.section-heading-subtitle {
+  margin: 5px 0 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.section-heading-action {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 576px) {
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .section-heading-action {
+    width: 100%;
+  }
+
+  .section-heading-title {
+    font-size: 26px;
+  }
+}

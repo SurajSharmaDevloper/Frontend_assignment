@@ -1,0 +1,35 @@
+.stat-card {
+  --stat-tint: 99 102 241;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  min-height: 110px;
+  padding: 13px 15px;
+  border: 1px solid color-mix(in srgb, rgb(var(--stat-tint)) 20%, var(--border-primary));
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, rgb(var(--stat-tint)) 5%, var(--bg-card));
+  box-shadow: var(--shadow-sm);
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+.stat-card:hover { transform: translateY(-1px); border-color: rgb(var(--stat-tint) / 0.45); box-shadow: var(--shadow-md); }
+.stat-card--blue { --stat-tint: 59 130 246; }
+.stat-card--teal { --stat-tint: 13 148 136; }
+.stat-card--coral { --stat-tint: 249 115 115; }
+.stat-card--amber { --stat-tint: 245 158 11; }
+.stat-card--violet { --stat-tint: 139 92 246; }
+.stat-card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.stat-card-label { color: var(--text-secondary); font-size: 12px; font-weight: 650; }
+.stat-card-icon { display: grid; place-items: center; width: 32px; height: 32px; flex: 0 0 auto; border: 1px solid rgb(var(--stat-tint) / 0.2); border-radius: 10px; background: rgb(var(--stat-tint) / 0.12); color: rgb(var(--stat-tint)); font-size: 17px; }
+.stat-card-icon { transition: transform 200ms ease; }
+.stat-card:hover .stat-card-icon { transform: translateY(-2px) rotate(-4deg); }
+[data-theme="dark"] .stat-card-icon { color: rgb(var(--stat-tint) / 0.95); }
+.stat-card-value { color: var(--text-primary); font-size: 25px; font-weight: 750; line-height: 1; letter-spacing: -0.5px; }
+.stat-card-detail { color: var(--text-muted); font-size: 11px; }
+.stat-card-progress-wrap { display: grid; grid-template-columns: minmax(55px, 1fr) auto; align-items: center; gap: 8px; margin-top: 1px; }
+.stat-card-progress { height: 4px; overflow: hidden; border-radius: 999px; background: rgb(var(--stat-tint) / 0.14); }
+.stat-card-progress > span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, rgb(var(--stat-tint) / 0.7), rgb(var(--stat-tint))); transition: width 450ms cubic-bezier(.2,.75,.25,1); }
+.stat-card:hover .stat-card-progress > span { filter: saturate(1.3); }
+.stat-card-progress-label { color: var(--text-muted); font-size: 10px; font-weight: 650; white-space: nowrap; }
+@media (max-width: 480px) { .stat-card { min-height: 102px; padding: 10px 11px; gap: 6px; } .stat-card-value { font-size: 23px; } }
+@media (prefers-reduced-motion: reduce) { .stat-card, .stat-card-progress > span { transition: none; } }

@@ -1,6 +1,7 @@
-/* =================================
+/* =========================================
+   WYRD DESIGN SYSTEM
    LIGHT THEME
-================================= */
+========================================= */
 
 :root {
   color-scheme: light;
@@ -9,120 +10,157 @@
   --color-primary: #6366f1;
   --color-primary-hover: #4f46e5;
   --color-primary-soft: #eef2ff;
+  --color-secondary: #0d9488;
+  --table-header-bg: #5948c7;
+  --table-header-text: #ffffff;
+  --table-header-border: #4938b2;
+  --table-cell-bg: #ffffff;
+  --table-cell-hover: rgb(89 72 199 / 8%);
 
   /* Backgrounds */
-  --bg-app: #f8fafc;
+  --bg-app: #f0f1ef;
+  --bg-outlet: #fafafa;
   --bg-sidebar: #ffffff;
   --bg-card: #ffffff;
-  --bg-surface: #f1f5f9;
-  --bg-hover: #f1f5f9;
-  --bg-active: #eef2ff;
+  --bg-surface: #eeefed;
+  --bg-hover: #e8eae7;
+  --bg-active: #e3e6e2;
+  --bg-grid-line: rgb(55 65 81 / 5%);
 
   /* Text */
-  --text-primary: #111827;
+  --text-primary: #172033;
   --text-secondary: #64748b;
   --text-muted: #94a3b8;
   --text-inverse: #ffffff;
+  --heading-title-primary: #303a4b;
+  --heading-title-accent: #5948c7;
 
   /* Borders */
-  --border-primary: #e2e8f0;
-  --border-secondary: #f1f5f9;
+  --border-primary: #dadcd9;
+  --border-secondary: #e5e6e3;
 
   /* Status */
-  --status-overdue: #dc6262;
-  --status-overdue-bg: #fef2f2;
+  --status-overdue: #e05252;
+  --status-overdue-bg: #fff0f0;
 
-  --status-blocked: #d18a35;
-  --status-blocked-bg: #fff7ed;
+  --status-blocked: #d97706;
+  --status-blocked-bg: #fff4df;
 
   --status-progress: #6366f1;
-  --status-progress-bg: #eef2ff;
+  --status-progress-bg: #eeeeff;
 
   --status-review: #0d9488;
-  --status-review-bg: #f0fdfa;
+  --status-review-bg: #e3f8f4;
 
   --status-todo: #64748b;
-  --status-todo-bg: #f1f5f9;
+  --status-todo-bg: #eef1f6;
 
-  --status-done: #29966f;
-  --status-done-bg: #ecfdf5;
+  --status-done: #15966a;
+  --status-done-bg: #e3f8ee;
 
   /* Priority */
-  --priority-urgent: #dc6262;
-  --priority-high: #d18a35;
+  --priority-urgent: #dc4545;
+  --priority-high: #d97706;
   --priority-normal: #64748b;
   --priority-low: #94a3b8;
 
+  /* Alert accents */
+  --alert-priority-accent: #e05252;
+  --alert-deadline-accent: #d97706;
+
   /* Effects */
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
-  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+  --shadow-sm: 0 2px 6px rgba(35, 45, 80, 0.04);
+  --shadow-md: 0 8px 24px rgba(35, 45, 80, 0.07);
+  --shadow-lg: 0 16px 40px rgba(35, 45, 80, 0.1);
 
   /* Radius */
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --radius-xl: 18px;
+  --radius-sm: 7px;
+  --radius-md: 11px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  /* Compatibility aliases */
+  --accent-color: var(--color-primary);
+  --accent-soft: var(--color-primary-soft);
+  --surface-bg: var(--bg-surface);
+  --surface-hover: var(--bg-hover);
+  --card-bg: var(--bg-card);
+  --sidebar-bg: var(--bg-sidebar);
+  --border-color: var(--border-primary);
 
   /* Transitions */
   --transition-theme: 180ms ease;
 }
 
-/* =================================
+/* =========================================
    DARK THEME
-================================= */
+========================================= */
 
 [data-theme="dark"] {
   color-scheme: dark;
 
-  /* Brand */
-  --color-primary: #818cf8;
-  --color-primary-hover: #a5b4fc;
-  --color-primary-soft: #25294a;
+  --color-primary: #9295ff;
+  --color-primary-hover: #b1b3ff;
+  --color-primary-soft: #292d55;
+  --color-secondary: #5ee0cc;
 
-  /* Backgrounds */
-  --bg-app: #0d1117;
-  --bg-sidebar: #111827;
-  --bg-card: #161b22;
-  --bg-surface: #212833;
-  --bg-hover: #252d3a;
-  --bg-active: #25294a;
+  --bg-app: #16191b;
+  --bg-outlet: #131618;
+  --bg-sidebar: #1b1e20;
+  --bg-card: #202426;
+  --bg-surface: #292d2f;
+  --bg-hover: #34393b;
+  --bg-active: #393d40;
+  --bg-grid-line: rgb(220 225 230 / 5%);
+  --table-cell-bg: #202426;
+  --table-cell-hover: rgb(146 149 255 / 10%);
 
-  /* Text */
-  --text-primary: #f1f5f9;
-  --text-secondary: #a1aab8;
-  --text-muted: #758195;
-  --text-inverse: #111827;
+  --text-primary: #f2f5ff;
+  --text-secondary: #a6b1c7;
+  --text-muted: #77849d;
+  --text-inverse: #101522;
+  --heading-title-primary: #dce2ec;
+  --heading-title-accent: #aaa5ff;
 
-  /* Borders */
-  --border-primary: #293241;
-  --border-secondary: #222b38;
+  --border-primary: #373d3f;
+  --border-secondary: #2d3335;
 
-  /* Status */
-  --status-overdue: #f08080;
-  --status-overdue-bg: #402326;
+  --status-overdue: #ff8585;
+  --status-overdue-bg: #472b36;
 
-  --status-blocked: #e7aa59;
-  --status-blocked-bg: #3d3020;
+  --status-blocked: #f5b85e;
+  --status-blocked-bg: #463720;
 
-  --status-progress: #a5adff;
-  --status-progress-bg: #292c50;
+  --status-progress: #aaaaff;
+  --status-progress-bg: #303052;
 
   --status-review: #5ee0cc;
-  --status-review-bg: #193c39;
+  --status-review-bg: #1e4444;
 
-  --status-todo: #a1aab8;
-  --status-todo-bg: #293241;
+  --status-todo: #a6b1c7;
+  --status-todo-bg: #303b52;
 
   --status-done: #5ed0a2;
-  --status-done-bg: #193b30;
+  --status-done-bg: #1d4438;
 
-  /* Priority */
-  --priority-urgent: #f08080;
-  --priority-high: #e7aa59;
-  --priority-normal: #a1aab8;
-  --priority-low: #758195;
+  --priority-urgent: #ff8585;
+  --priority-high: #f5b85e;
+  --priority-normal: #a6b1c7;
+  --priority-low: #77849d;
 
-  /* Effects */
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
-  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.2);
+  --alert-priority-accent: #ff8585;
+  --alert-deadline-accent: #f5b85e;
+
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.16);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.2);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.26);
+
+  /* Compatibility aliases */
+  --accent-color: var(--color-primary);
+  --accent-soft: var(--color-primary-soft);
+  --surface-bg: var(--bg-surface);
+  --surface-hover: var(--bg-hover);
+  --card-bg: var(--bg-card);
+  --sidebar-bg: var(--bg-sidebar);
+  --border-color: var(--border-primary);
 }

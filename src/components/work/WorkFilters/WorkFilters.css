@@ -1,0 +1,289 @@
+/* =========================================
+   WORK FILTERS CONTAINER
+========================================= */
+
+.work-filters {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  background: #fffbf4;
+  border: 1px solid #d9b978;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+/* =========================================
+   SEARCH BAR
+========================================= */
+
+.work-filters-search {
+  flex: 1 1 190px;
+  min-width: 140px;
+}
+
+.work-filters-search .search-bar {
+  width: 100%;
+  max-width: none;
+  min-height: 42px;
+  background: #ffffff;
+  border: 1px solid #d9b978;
+  border-radius: 9px;
+  transition: all 180ms ease;
+}
+
+.work-filters-search .search-bar:hover {
+  border-color: #b9954f;
+}
+
+.work-filters-search .search-bar:focus-within {
+  background: #ffffff;
+  border-color: #6650d9;
+  box-shadow: 0 0 0 3px rgb(102 80 217 / 12%);
+}
+
+/* =========================================
+   DROPDOWN CONTROLS
+========================================= */
+
+.work-filters-controls {
+  display: flex;
+  flex: 2 1 auto;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* =========================================
+   CLEAR FILTER BUTTON
+========================================= */
+
+.work-filters-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-shrink: 0;
+  height: 42px;
+  padding: 0 13px;
+  border: 1px solid #d9b978;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #8a6b32;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 180ms ease;
+}
+
+.work-filters-clear:hover:not(:disabled) {
+  background: #fff7e8;
+  border-color: #b9954f;
+  color: #70501c;
+}
+
+.work-filters-clear:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.work-filters-clear span {
+  display: grid;
+  place-items: center;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: 20px;
+  background: #6650d9;
+  color: #ffffff;
+  font-size: 10px;
+}
+
+/* =========================================
+   DARK THEME
+========================================= */
+
+[data-theme="dark"] .work-filters {
+  background: var(--bg-card);
+  border-color: #725e3a;
+}
+
+[data-theme="dark"] .work-filters-search .search-bar {
+  background: var(--bg-surface);
+  border-color: #725e3a;
+}
+
+[data-theme="dark"] .work-filters-search .search-bar:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-soft);
+}
+
+[data-theme="dark"] .work-filters-clear {
+  background: var(--bg-surface);
+  border-color: #725e3a;
+  color: #e8c98d;
+}
+
+[data-theme="dark"] .work-filters-clear:hover:not(:disabled) {
+  background: #49391f;
+  border-color: #a48651;
+  color: #fff1d5;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1200px) {
+  .work-filters {
+    flex-wrap: wrap;
+  }
+
+  .work-filters-search {
+    flex: 1 1 100%;
+  }
+
+  .work-filters-controls {
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+  .work-filters {
+    padding: 11px;
+    gap: 9px;
+  }
+
+  .work-filters-search {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .work-filters-controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .work-filters-clear {
+    width: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .work-filters-controls {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Force white dropdown triggers */
+.work-filters-controls button,
+.work-filters-controls select,
+.work-filters-controls [role="combobox"] {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  border: 1px solid #d9b978 !important;
+  color: #263043 !important;
+  border-radius: 10px;
+}
+
+/* Dropdown menu */
+.work-filters-controls [role="listbox"] {
+  background: #ffffff !important;
+  border: 1px solid #d9b978 !important;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 10%);
+}
+
+/* Dropdown options */
+.work-filters-controls [role="option"] {
+  background: #ffffff !important;
+  color: #263043 !important;
+}
+
+/* Hover and selected options */
+.work-filters-controls [role="option"]:hover,
+.work-filters-controls [role="option"][aria-selected="true"] {
+  background: #fff5df !important;
+  color: #5940c1 !important;
+}
+
+/* Dropdown arrow */
+.work-filters-controls button svg,
+.work-filters-controls [role="combobox"] svg {
+  color: #a48651;
+}
+
+/* =========================================
+   DARK MODE - DROPDOWN FIX
+   Match dropdowns with the search bar
+========================================= */
+
+[data-theme="dark"] .work-filters-controls button,
+[data-theme="dark"] .work-filters-controls select,
+[data-theme="dark"] .work-filters-controls [role="combobox"] {
+  background: var(--bg-surface) !important;
+  background-color: var(--bg-surface) !important;
+  border: 1px solid #725e3a !important;
+  color: var(--text-primary) !important;
+  border-radius: 10px;
+}
+
+/* Dropdown hover */
+
+[data-theme="dark"] .work-filters-controls button:hover,
+[data-theme="dark"] .work-filters-controls [role="combobox"]:hover {
+  background: var(--bg-surface) !important;
+  border-color: #a48651 !important;
+}
+
+/* Dropdown focus */
+
+[data-theme="dark"] .work-filters-controls button:focus,
+[data-theme="dark"] .work-filters-controls [role="combobox"]:focus {
+  border-color: var(--color-primary) !important;
+  box-shadow: 0 0 0 3px var(--color-primary-soft);
+}
+
+/* Dropdown arrow */
+
+[data-theme="dark"] .work-filters-controls button svg,
+[data-theme="dark"] .work-filters-controls [role="combobox"] svg {
+  color: #d9b978 !important;
+}
+
+/* Dropdown menu */
+
+[data-theme="dark"] .work-filters-controls [role="listbox"] {
+  background: var(--bg-card) !important;
+  border: 1px solid #725e3a !important;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 35%);
+}
+
+/* Dropdown options */
+
+[data-theme="dark"] .work-filters-controls [role="option"] {
+  background: transparent !important;
+  color: var(--text-primary) !important;
+}
+
+/* Selected and hovered option */
+
+[data-theme="dark"] .work-filters-controls [role="option"]:hover,
+[data-theme="dark"]
+  .work-filters-controls
+  [role="option"][aria-selected="true"] {
+  background: #49391f !important;
+  color: #f5d99f !important;
+}

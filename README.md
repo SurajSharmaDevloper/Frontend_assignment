@@ -1,75 +1,75 @@
-# React + TypeScript + Vite
+# Wyrd Workspace
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive production management workspace for client projects, work tracking, administration, and hiring.
 
-Currently, two official plugins are available:
+## Technology
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **React 19** for the user interface
+- **TypeScript 6** for typed components and application data
+- **Vite 8** for local development and production builds
+- **React Router 7** for client-side navigation
+- **Phosphor Icons** for interface icons
+- **CSS** for layout, responsive breakpoints, themes, and component styling
+- **JSON** files for the sample client, team, and work item data
+- **ESLint** for code quality checks
 
-## React Compiler
+## Getting started
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Requires Node.js and npm.
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```sh
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Vite prints the local development URL in the terminal.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Available scripts
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the Vite development server |
+| `npm run build` | Type-check the project and create a production build in `dist/` |
+| `npm run preview` | Serve the production build locally |
+| `npm run lint` | Run ESLint across the project |
 
+## Application routes
+
+| Route | Screen |
+| --- | --- |
+| `/work` | All work items and attention summaries |
+| `/shoots` | Shoot preparation work |
+| `/post` | Post-production work |
+| `/deliveries` | Delivery work |
+| `/clients/:clientId` | Client brands, summary, filters, and work |
+| `/admin` | Team workload, client directory, and production status |
+| `/hiring` | Open roles and candidate pipeline |
+
+The root route redirects to `/work`.
+
+## Project structure
+
+```text
+src/
+├── components/
+│   ├── common/       # Reusable cards, headings, controls, and theme toggle
+│   ├── layouts/      # Dashboard shell and sidebar navigation
+│   └── work/         # Work filters, alerts, and table
+├── context/          # Shared work data and theme state
+├── data/             # Sample JSON datasets
+├── hooks/            # Reusable React hooks
+├── pages/            # Production, client, admin, and hiring screens
+├── styles/           # Shared design tokens and theme variables
+├── types/            # Shared TypeScript data types
+└── utils/            # Date, filtering, and work data helpers
 ```
+
+Shared UI belongs in `src/components/common` or a feature folder under `src/components`. Route-level screens and their page-specific styles belong in `src/pages`.
+
+## Responsive layout and themes
+
+The dashboard uses a fixed sidebar on larger screens and a slide-out navigation drawer on small screens. Page layouts adapt their grids and forms at tablet and mobile breakpoints. Work and candidate tables keep their columns readable with horizontal scrolling on narrow screens.
+
+Light and dark appearance is managed by the shared theme context and can be changed from the sidebar. Shared colors and surface tokens are defined in `src/styles/variables.css`.
+
+Sample records live in `src/data/work-items.json` and `src/data/people-and-clients.json`.

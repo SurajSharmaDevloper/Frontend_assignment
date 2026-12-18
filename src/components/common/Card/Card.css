@@ -1,0 +1,40 @@
+.app-card {
+  width: 100%;
+  min-width: 0;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  transition:
+    background 150ms ease,
+    border-color 150ms ease;
+}
+
+.app-card--none {
+  padding: 0;
+}
+
+.app-card--sm {
+  padding: 12px;
+}
+
+.app-card--md {
+  padding: 20px;
+}
+
+.app-card--lg {
+  padding: 24px;
+}
+
+.app-card--default {
+  box-shadow: none;
+}
+
+.app-card--outlined {
+  border-width: 1px;
+  box-shadow: none;
+}
+
+.app-card--elevated {
+  border-color: transparent;
+  box-shadow: var(--card-shadow, 0 2px 8px rgb(15 23 42 / 5%));
+}

@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=Manrope:wght@200..800&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
 
 * {
   margin: 0;
@@ -7,7 +7,7 @@
 }
 
 html {
-  font-family: "Geist", sans-serif;
+  font-family: "Figtree", sans-serif;
   background: var(--bg-app);
   color: var(--text-primary);
 }
@@ -34,22 +34,24 @@ button {
   min-height: 100vh;
 }
 
-.app {
-  min-height: 100vh;
-  padding: 40px;
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+/* Prevent unwanted overscroll behaviour */
+html {
+  overscroll-behavior-y: none;
+}
+
+/* Keep the top overscroll area consistent */
+body {
+  overscroll-behavior-y: none;
   background: var(--bg-app);
-  color: var(--text-primary);
-}
-
-.app-description {
-  margin-top: 12px;
-  color: var(--text-secondary);
-}
-
-.theme-test-card {
-  margin-top: 24px;
-  padding: 24px;
-  background: var(--bg-card);
-  border: 1px solid var(--border-primary);
-  border-radius: var(--radius-lg);
 }

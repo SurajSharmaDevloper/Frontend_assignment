@@ -1,0 +1,142 @@
+/* Brand section */
+
+.client-brands {
+  padding: 16px;
+  background: #e8c78c;
+  border: 1px solid #d9b875;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.client-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.client-section-heading h2 {
+  margin: 0;
+  color: #302719;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.client-section-heading p {
+  margin: 5px 0 0;
+  color: #705a38;
+  font-size: 11px;
+}
+
+.client-section-heading > span {
+  padding: 5px 9px;
+  border: 1px solid #cfc3f5;
+  border-radius: 7px;
+  background: #eee9ff;
+  color: #6046c7;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.client-brand-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.client-brand-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 11px;
+  border: 1px solid #d8b66f;
+  border-radius: 9px;
+  background: #fff6e5;
+  color: #493b29;
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 180ms ease;
+}
+
+.client-brand-chip:hover {
+  background: #f9eacb;
+  border-color: #c9a45d;
+  transform: translateY(-1px);
+}
+
+.client-brand-dot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #6650d9;
+}
+
+/* Dark theme */
+
+[data-theme="dark"] .client-brands {
+  background: #49391f;
+  border-color: #705a37;
+}
+
+[data-theme="dark"] .client-section-heading h2 {
+  color: #fff1d5;
+}
+
+[data-theme="dark"] .client-section-heading p {
+  color: #d0b98f;
+}
+
+[data-theme="dark"] .client-section-heading > span {
+  background: #33294f;
+  border-color: #62518f;
+  color: #c4b5fd;
+}
+
+[data-theme="dark"] .client-brand-chip {
+  background: #604b2c;
+  border-color: #8d7043;
+  color: #fff1d5;
+}
+
+[data-theme="dark"] .client-brand-chip:hover {
+  background: #715a36;
+  border-color: #a48651;
+}
+
+[data-theme="dark"] .client-brand-dot {
+  background: #b7a3ff;
+}
+
+/* Not found */
+
+.client-not-found {
+  padding: 50px 20px;
+  text-align: center;
+}
+
+.client-not-found h2 {
+  color: var(--text-primary);
+  font-size: 20px;
+}
+
+.client-not-found p {
+  margin: 10px 0 18px;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.client-not-found a {
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Responsive */
+
+@media (max-width: 480px) {
+  .client-brands {
+    padding: 15px;
+  }
+}

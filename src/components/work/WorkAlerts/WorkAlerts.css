@@ -1,0 +1,140 @@
+.work-alerts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.work-alert-card {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  padding: 16px;
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease;
+}
+
+.work-alert-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.work-alert-card:has(.work-alert-icon--priority) {
+  background: color-mix(in srgb, var(--alert-priority-accent) 4%, var(--bg-card));
+  border-color: color-mix(in srgb, var(--alert-priority-accent) 35%, var(--border-primary));
+}
+
+.work-alert-card:has(.work-alert-icon--due) {
+  background: color-mix(in srgb, var(--alert-deadline-accent) 4%, var(--bg-card));
+  border-color: color-mix(in srgb, var(--alert-deadline-accent) 35%, var(--border-primary));
+}
+
+.work-alert-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.work-alert-icon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+}
+
+.work-alert-icon--priority {
+  color: var(--alert-priority-accent);
+  background: color-mix(in srgb, var(--alert-priority-accent) 16%, var(--bg-card));
+}
+
+.work-alert-icon--due {
+  color: var(--alert-deadline-accent);
+  background: color-mix(in srgb, var(--alert-deadline-accent) 16%, var(--bg-card));
+}
+
+.work-alert-label {
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.work-alert-arrow {
+  margin-left: auto;
+  color: var(--text-secondary);
+  transition: transform 180ms ease;
+}
+
+.work-alert-card:hover .work-alert-arrow {
+  transform: translate(3px, -3px);
+}
+
+.work-alert-content {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 16px 0;
+}
+
+.work-alert-number {
+  color: var(--text-primary);
+  font-size: 32px;
+  font-weight: 750;
+  letter-spacing: -2px;
+  line-height: 1;
+}
+
+.work-alert-content h3 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.work-alert-content p {
+  margin: 5px 0 0;
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+.work-alert-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-primary);
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+.work-alert-action {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  border-radius: inherit;
+}
+
+.work-alert-action:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: -4px;
+}
+
+@media (max-width: 900px) {
+  .work-alerts {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .work-alert-card {
+    padding: 14px;
+  }
+}
