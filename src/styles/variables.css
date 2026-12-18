@@ -1,0 +1,128 @@
+/* =================================
+   LIGHT THEME
+================================= */
+
+:root {
+  color-scheme: light;
+
+  /* Brand */
+  --color-primary: #6366f1;
+  --color-primary-hover: #4f46e5;
+  --color-primary-soft: #eef2ff;
+
+  /* Backgrounds */
+  --bg-app: #f8fafc;
+  --bg-sidebar: #ffffff;
+  --bg-card: #ffffff;
+  --bg-surface: #f1f5f9;
+  --bg-hover: #f1f5f9;
+  --bg-active: #eef2ff;
+
+  /* Text */
+  --text-primary: #111827;
+  --text-secondary: #64748b;
+  --text-muted: #94a3b8;
+  --text-inverse: #ffffff;
+
+  /* Borders */
+  --border-primary: #e2e8f0;
+  --border-secondary: #f1f5f9;
+
+  /* Status */
+  --status-overdue: #dc6262;
+  --status-overdue-bg: #fef2f2;
+
+  --status-blocked: #d18a35;
+  --status-blocked-bg: #fff7ed;
+
+  --status-progress: #6366f1;
+  --status-progress-bg: #eef2ff;
+
+  --status-review: #0d9488;
+  --status-review-bg: #f0fdfa;
+
+  --status-todo: #64748b;
+  --status-todo-bg: #f1f5f9;
+
+  --status-done: #29966f;
+  --status-done-bg: #ecfdf5;
+
+  /* Priority */
+  --priority-urgent: #dc6262;
+  --priority-high: #d18a35;
+  --priority-normal: #64748b;
+  --priority-low: #94a3b8;
+
+  /* Effects */
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+
+  /* Transitions */
+  --transition-theme: 180ms ease;
+}
+
+/* =================================
+   DARK THEME
+================================= */
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Brand */
+  --color-primary: #818cf8;
+  --color-primary-hover: #a5b4fc;
+  --color-primary-soft: #25294a;
+
+  /* Backgrounds */
+  --bg-app: #0d1117;
+  --bg-sidebar: #111827;
+  --bg-card: #161b22;
+  --bg-surface: #212833;
+  --bg-hover: #252d3a;
+  --bg-active: #25294a;
+
+  /* Text */
+  --text-primary: #f1f5f9;
+  --text-secondary: #a1aab8;
+  --text-muted: #758195;
+  --text-inverse: #111827;
+
+  /* Borders */
+  --border-primary: #293241;
+  --border-secondary: #222b38;
+
+  /* Status */
+  --status-overdue: #f08080;
+  --status-overdue-bg: #402326;
+
+  --status-blocked: #e7aa59;
+  --status-blocked-bg: #3d3020;
+
+  --status-progress: #a5adff;
+  --status-progress-bg: #292c50;
+
+  --status-review: #5ee0cc;
+  --status-review-bg: #193c39;
+
+  --status-todo: #a1aab8;
+  --status-todo-bg: #293241;
+
+  --status-done: #5ed0a2;
+  --status-done-bg: #193b30;
+
+  /* Priority */
+  --priority-urgent: #f08080;
+  --priority-high: #e7aa59;
+  --priority-normal: #a1aab8;
+  --priority-low: #758195;
+
+  /* Effects */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
