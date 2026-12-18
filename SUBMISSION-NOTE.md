@@ -14,4 +14,4 @@ The zero-record case is handled with zero-valued summaries and an empty-table me
 
 ## AI usage
 
-AI assisted with interpreting the assignment, comparing the screen to its design reference, and implementing and reviewing the React and CSS changes. The resulting changes were reviewed in the project and checked with the production build and ESLint.
+I used OpenAI Codex to summarize the assignment brief, review the project and its data, and help me work faster while implementing the summaries and filters. It also helped review the code and spot potential errors. I reviewed the final changes and ran `npm run build` and `npm run lint` to check them.
