@@ -33,6 +33,15 @@ Vite prints the local development URL in the terminal.
 | `npm run preview` | Serve the production build locally |
 | `npm run lint` | Run ESLint across the project |
 
+## Deploying
+
+The project includes platform configuration for Vercel and Netlify. Both use `npm run build` and publish the generated `dist/` directory. SPA fallback rules are included so refreshing a nested route such as `/work` or `/admin` serves the app instead of returning a 404.
+
+- **Vercel:** Import the repository and use the project root (the folder containing `package.json`). Vercel reads `vercel.json` automatically.
+- **Netlify:** Import the repository with the same project root. Netlify reads `netlify.toml` automatically.
+
+Vite 8 requires Node `^20.19.0` or `>=22.12.0`; this range is declared in `package.json` for the build environment.
+
 ## Application routes
 
 | Route | Screen |
