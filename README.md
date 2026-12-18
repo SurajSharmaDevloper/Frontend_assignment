@@ -82,3 +82,5 @@ The dashboard uses a fixed sidebar on larger screens and a slide-out navigation 
 Light and dark appearance is managed by the shared theme context and can be changed from the sidebar. Shared colors and surface tokens are defined in `src/styles/variables.css`.
 
 Sample records live in `src/data/work-items.json` and `src/data/people-and-clients.json`.
+
+See [SUBMISSION-NOTE.md](./SUBMISSION-NOTE.md) for the All Work design rationale and AI usage note.

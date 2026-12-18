@@ -49,8 +49,10 @@ const WorkTable = ({ items, today, onRowClick }: WorkTableProps) => {
         <table className="work-table">
           <thead>
             <tr>
+              <th>ID</th>
               <th>Work item</th>
-              <th>Client / Brand</th>
+              <th>Client</th>
+              <th>Brand</th>
               <th>Type</th>
               <th>Status</th>
               <th>Priority</th>
@@ -68,18 +70,18 @@ const WorkTable = ({ items, today, onRowClick }: WorkTableProps) => {
                   onClick={() => onRowClick?.(item)}
                   className={onRowClick ? "work-table-clickable" : ""}
                 >
+                  <td><span className="work-id">{item.id}</span></td>
+
                   <td>
-                    <div className="work-title-cell">
-                      <span className="work-id">{item.id}</span>
-                      <span className="work-title">{item.title}</span>
-                    </div>
+                    <span className="work-title">{item.title}</span>
                   </td>
 
                   <td>
-                    <div className="work-client-cell">
-                      <span className="work-client">{item.client}</span>
-                      <span className="work-brand">{item.brand}</span>
-                    </div>
+                    <span className="work-client">{item.client}</span>
+                  </td>
+
+                  <td>
+                    <span className="work-brand">{item.brand}</span>
                   </td>
 
                   <td>
@@ -145,7 +147,7 @@ const WorkTable = ({ items, today, onRowClick }: WorkTableProps) => {
               ))
             ) : (
               <tr>
-                <td colSpan={8}>
+                <td colSpan={10}>
                   <div className="work-table-empty">
                     <h3>No work items found</h3>
                     <p>Try changing or clearing your filters.</p>

@@ -1,115 +1,187 @@
-.work-alerts {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+.work-briefing {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.work-briefing-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
   gap: 16px;
 }
 
+.work-briefing-kicker {
+  color: var(--color-primary);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.work-briefing-heading h2 {
+  margin-top: 4px;
+  color: var(--text-primary);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.25px;
+}
+
+.work-briefing-heading > p {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.work-alerts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
 .work-alert-card {
+  --work-alert-accent: var(--color-primary);
   position: relative;
+  display: flex;
   min-width: 0;
+  min-height: 176px;
+  flex-direction: column;
   overflow: hidden;
-  padding: 16px;
-  border: 1px solid var(--border-primary);
+  padding: 14px;
+  border: 1px solid color-mix(in srgb, var(--work-alert-accent) 30%, var(--border-primary));
   border-radius: var(--radius-lg);
-  background: var(--bg-card);
+  background: color-mix(in srgb, var(--work-alert-accent) 4%, var(--bg-card));
   box-shadow: var(--shadow-sm);
-  transition:
-    transform 180ms ease,
-    box-shadow 180ms ease,
-    border-color 180ms ease;
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
 }
 
 .work-alert-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--work-alert-accent) 48%, var(--border-primary));
   box-shadow: var(--shadow-md);
 }
 
-.work-alert-card:has(.work-alert-icon--priority) {
-  background: color-mix(in srgb, var(--alert-priority-accent) 4%, var(--bg-card));
-  border-color: color-mix(in srgb, var(--alert-priority-accent) 35%, var(--border-primary));
+.work-alert-card--due {
+  --work-alert-accent: var(--alert-deadline-accent);
 }
 
-.work-alert-card:has(.work-alert-icon--due) {
-  background: color-mix(in srgb, var(--alert-deadline-accent) 4%, var(--bg-card));
-  border-color: color-mix(in srgb, var(--alert-deadline-accent) 35%, var(--border-primary));
+.work-alert-card--priority {
+  --work-alert-accent: var(--alert-priority-accent);
+}
+
+.work-alert-card--blocked {
+  --work-alert-accent: #5081d6;
 }
 
 .work-alert-top {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
 }
 
 .work-alert-icon {
-  width: 40px;
-  height: 40px;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
   display: grid;
   place-items: center;
-  border-radius: 12px;
-}
-
-.work-alert-icon--priority {
-  color: var(--alert-priority-accent);
-  background: color-mix(in srgb, var(--alert-priority-accent) 16%, var(--bg-card));
-}
-
-.work-alert-icon--due {
-  color: var(--alert-deadline-accent);
-  background: color-mix(in srgb, var(--alert-deadline-accent) 16%, var(--bg-card));
+  border-radius: 9px;
+  color: var(--work-alert-accent);
+  background: color-mix(in srgb, var(--work-alert-accent) 14%, var(--bg-card));
 }
 
 .work-alert-label {
   color: var(--text-secondary);
-  font-size: 12px;
-  font-weight: 650;
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 0.06em;
 }
 
 .work-alert-arrow {
   margin-left: auto;
-  color: var(--text-secondary);
+  color: var(--text-muted);
   transition: transform 180ms ease;
 }
 
 .work-alert-card:hover .work-alert-arrow {
-  transform: translate(3px, -3px);
+  transform: translate(2px, -2px);
 }
 
 .work-alert-content {
   display: flex;
   align-items: center;
-  gap: 15px;
-  margin: 16px 0;
+  gap: 11px;
+  margin: 12px 0 10px;
 }
 
 .work-alert-number {
+  flex: 0 0 auto;
   color: var(--text-primary);
-  font-size: 32px;
+  font-size: 30px;
   font-weight: 750;
-  letter-spacing: -2px;
+  letter-spacing: -1.5px;
   line-height: 1;
 }
 
 .work-alert-content h3 {
-  margin: 0;
   color: var(--text-primary);
-  font-size: 14px;
-  font-weight: 650;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
 }
 
 .work-alert-content p {
-  margin: 5px 0 0;
+  margin-top: 3px;
   color: var(--text-secondary);
-  font-size: 11px;
+  font-size: 10px;
+  line-height: 1.4;
 }
 
 .work-alert-footer {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  padding-top: 10px;
+  gap: 6px 12px;
+  margin-top: auto;
+  padding-top: 9px;
   border-top: 1px solid var(--border-primary);
   color: var(--text-secondary);
-  font-size: 11px;
+  font-size: 10px;
+}
+
+.work-alert-footer strong {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.work-alert-blocked-list {
+  display: grid;
+  gap: 5px;
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-primary);
+}
+
+.work-alert-blocked-item {
+  display: flex;
+  min-width: 0;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.work-alert-blocked-item strong {
+  overflow: hidden;
+  color: var(--text-primary);
+  font-size: 9px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.work-alert-blocked-item span,
+.work-alert-clear {
+  flex: 0 0 auto;
+  color: var(--text-muted);
+  font-size: 8px;
+  white-space: nowrap;
 }
 
 .work-alert-action {
@@ -118,9 +190,9 @@
   z-index: 2;
   width: 100%;
   border: 0;
+  border-radius: inherit;
   background: transparent;
   cursor: pointer;
-  border-radius: inherit;
 }
 
 .work-alert-action:focus-visible {
@@ -128,13 +200,40 @@
   outline-offset: -4px;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
+  .work-alerts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .work-alert-card--blocked {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .work-briefing-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
+  }
+
   .work-alerts {
     grid-template-columns: 1fr;
-    gap: 12px;
+    gap: 9px;
+  }
+
+  .work-alert-card--blocked {
+    grid-column: auto;
   }
 
   .work-alert-card {
-    padding: 14px;
+    min-height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-alert-card,
+  .work-alert-arrow {
+    transition: none;
   }
 }

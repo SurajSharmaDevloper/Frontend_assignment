@@ -49,6 +49,10 @@ const useWorkFilters = (sourceItems?: WorkItem[]) => {
 
     return basicFilteredItems
       .filter((item) => {
+        if (filters.priority === "high_and_urgent" && item.status === "done") {
+          return false;
+        }
+
         const daysUntilDue = getDaysUntilDue(item.due, today);
 
         const isOpen = item.status !== "done";
